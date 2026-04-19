@@ -1,11 +1,13 @@
-import app from "./src/app/index.js";
-import dotenv from "dotenv/config";
+import app from "./src/app.js";
+import "dotenv/config";
+import connectDB from "./src/common/utils/config/db.js";
 
 const myExpressApplication = app;
 const port = process.env.PORT;
 
-function createApplication() {
-  try {
+const createApplication = async () => {
+    try {
+    await connectDB();
     myExpressApplication.listen(port, () => {
       console.log(`Server listening on ${port}`);
     });
